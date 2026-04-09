@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Techblef</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&display=swap" rel="stylesheet">
+    <style>
+		        :root {
+            --neon-purple: #7a42b8;
+            --neon-purple-glow: rgba(122, 66, 184, 0.6);
+            --neon-blue: #4e8cff;
+            --text-main: #e0e0e0;
+            --text-muted: #9ba0aa;
+            --green-check: #00ff40;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Globalne ustawienie czcionki*/
+            font-family: 'Bruno Ace', sans-serif;
+            background-color: #0b0e1e; 
+            background-image: linear-gradient(135deg, #0f4a4a 0%, #0b0e1e 35%, #0a0d16 40%, #2d135c 100%);
+            background-attachment: fixed; 
+            min-height: 100vh;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Ustawienie czcionki dla elementów interaktywnych */
+        input, button, select {
+            font-family: 'Bruno Ace', sans-serif;
+        }
+
+        /* ----- TOP NAVBAR ----- */
+        .top-navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 30px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-box {
+            width: 57px;
+            height: 57px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .search-container {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-bar {
+            width: 50%;
+            padding: 10px 20px;
+            background: rgba(30, 20, 50, 0.5);
+            border: 1px solid rgba(122, 66, 184, 0.4);
+            border-radius: 20px;
+            color: white;
+            outline: none;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .icon-circle {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+		
+		/* ----- SUB MENU ----- */
+        .sub-menu {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .sub-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }		
+		
+		/* ----- FOOTER ----- */
+        footer {
+            background: rgba(10, 14, 26, 0.4); 
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(0, 242, 255, 0.2); 
+            padding: 40px 60px;
+            width: 100%;
+        }
+
+        footer h2 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .footer-info-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        footer p {
+            font-size: 14px;
+            color: #b0b0b0;
+            /* Bruno Ace dla całości, Roboto dla czytelności maila można pominąć dla czystości */
+        }
+	  </style>
+		</head>
+		<body>
+
+		<header>
+			<div class="top-navbar">
+				<div class="logo-box">
+					<img src="Logo.png" alt="Logo" width="55" height="55" href="Strona_Startowa.html">
+				</div>
+				<div class="search-container">
+					<input type="text" class="search-bar" placeholder="WYSZUKIWARKA">
+				</div>
+				<div class="nav-icons">
+					<div class="icon-circle" href="Koszyk.html">🛒</div>
+					<div class="icon-circle" href="Profil.html">👤</div>
+				</div>
+			</div>
+			
+			<nav class="sub-menu">
+				<a href="#">POLECANE PRODUKTY</a>
+				<a href="#">OFERTY PROMOCYJNE</a>
+				<a href="#">KATEGORIE PRODUKTÓW</a>
+				<a href="PC_konfigurator.html">KONFIGURATOR PC</a>
+			</nav>
+		</header>
+		
+		<!-- dalszy ciąg strony reszty nie ruszać!!! -->
+		
+		
+		
+		
+		
+		<footer>
+			<h2>INFORMACJE</h2>
+			<div class="footer-info-container">
+				<p><strong>E-mail:</strong> techblef@gmail.com</p>
+				<p><strong>Numer kontaktowy:</strong> +48 109247685</p>
+				<p><strong>Lokalizacja:</strong> al. Tadeusza Rejtana 16C, 35-310 Rzeszów</p>
+			</div>
+		</footer>
+	</body>
+</html>

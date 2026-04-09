@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfigurator PC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-purple: #7a42b8;
+            --neon-purple-glow: rgba(122, 66, 184, 0.6);
+            --neon-blue: #4e8cff;
+            --text-main: #e0e0e0;
+            --text-muted: #9ba0aa;
+            --green-check: #00ff40;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Globalne ustawienie czcionki - koniec z klasami w każdym <li> */
+            font-family: 'Bruno Ace', sans-serif;
+            background-color: #0b0e1e; 
+            background-image: linear-gradient(135deg, #0f4a4a 0%, #0b0e1e 35%, #0a0d16 40%, #2d135c 100%);
+            background-attachment: fixed; 
+            min-height: 100vh;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Ustawienie czcionki dla elementów interaktywnych */
+        input, button, select {
+            font-family: 'Bruno Ace', sans-serif;
+        }
+
+        /* ----- TOP NAVBAR ----- */
+        .top-navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 30px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-box {
+            width: 57px;
+            height: 57px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .search-container {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-bar {
+            width: 50%;
+            padding: 10px 20px;
+            background: rgba(30, 20, 50, 0.5);
+            border: 1px solid rgba(122, 66, 184, 0.4);
+            border-radius: 20px;
+            color: white;
+            outline: none;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .icon-circle {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* ----- SUB MENU ----- */
+        .sub-menu {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .sub-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ----- MAIN CONTENT ----- */
+        .main-container {
+            display: flex;
+            /* Zastępuje pusty div dystansujący */
+            justify-content: space-between; 
+            padding: 40px;
+            flex-grow: 1;
+        }
+
+        /* ----- LEFT PANEL ----- */
+        .left-panel {
+            width: 280px;
+        }
+
+        .left-panel h2 {
+            font-size: 24px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .btn-reset-filters {
+            background: linear-gradient(to right, #6d5dae, #9670d8);
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 15px;
+            font-size: 11px;
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--neon-purple-glow);
+            margin-bottom: 25px;
+        }
+
+        .filter-group {
+            margin-bottom: 25px;
+        }
+
+        .filter-group h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .price-inputs {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        .price-inputs input {
+            width: 60px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.5);
+            color: white;
+            padding: 5px;
+            border-radius: 3px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .sort-text {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .checkbox-custom {
+            width: 20px;
+            height: 20px;
+            border: 1px solid rgba(255,255,255,0.6);
+            border-radius: 4px;
+            margin-right: 15px;
+        }
+
+        .checkbox-row span {
+            font-size: 13px;
+        }
+
+        /* ----- RIGHT PANEL ----- */
+        .right-panel {
+            width: 320px;
+            padding-left: 20px;
+        }
+
+        .build-title {
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+        }
+
+        .section-title {
+            color: var(--neon-blue);
+            font-size: 10px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .build-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .build-list li {
+            margin-bottom: 8px;
+    display: block;
+        }
+
+        .check-icon {
+            color: var(--green-check);
+            margin-left: 5px;
+        }
+		
+		.price-info {
+			display: flex;
+			align-items: center;
+			gap: 5px;
+			color: var(--text-muted);
+		}
+
+        /* ----- SUMMARY BUTTONS ----- */
+        .summary-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 40px;
+        }
+
+        .pill-btn {
+            background: linear-gradient(180deg, rgba(100, 70, 160, 0.4) 0%, rgba(50, 30, 90, 0.4) 100%);
+            border: 1px solid rgba(130, 80, 200, 0.6);
+            border-radius: 20px;
+            padding: 12px;
+            text-align: center;
+            font-size: 11px;
+            letter-spacing: 1px;
+            box-shadow: 0 0 15px rgba(100, 50, 180, 0.3);
+            text-transform: uppercase;
+        }
+
+        .btn-value { color: #ffaa00; font-size: 14px; }
+        .btn-buy { 
+            background: linear-gradient(180deg, rgba(120, 80, 180, 0.6) 0%, rgba(70, 40, 110, 0.6) 100%); 
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .btn-reset-build { 
+            color: #ff3333; 
+            border-color: rgba(255, 50, 50, 0.4); 
+            cursor: pointer;
+        }
+		
+		.build-item-btn {
+			width: 100%;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			background: rgba(255, 255, 255, 0.03); /* Bardzo delikatne tło */
+			border: 1px solid rgba(255, 255, 255, 0.1);
+			border-radius: 6px;
+			padding: 10px 12px;
+			color: var(--text-main);
+			font-size: 11px;
+			cursor: pointer;
+			transition: all 0.2s ease; /* Płynne przejście efektu */
+			text-transform: uppercase;
+		}
+		.build-item-btn:hover {
+			background: rgba(122, 66, 184, 0.2); /* Neonowy fiolet po najechaniu */
+			border-color: var(--neon-purple);
+			box-shadow: 0 0 10px rgba(122, 66, 184, 0.3);
+			transform: translateX(5px); /* Delikatne wysunięcie w prawo */
+		}
+
+        /* ----- FOOTER ----- */
+        footer {
+            background: rgba(10, 14, 26, 0.4); 
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(0, 242, 255, 0.2); 
+            padding: 40px 60px;
+            width: 100%;
+        }
+
+        footer h2 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .footer-info-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        footer p {
+            font-size: 14px;
+            color: #b0b0b0;
+            /* Bruno Ace dla całości, Roboto dla czytelności maila można pominąć dla czystości */
+        }
+		
+		
+		/* Kontener główny - upewniamy się, że wszystko jest w jednej linii */
+.main-container {
+    display: flex;
+    gap: 20px; /* Odstęp między panelami */
+    padding: 20px;
+    align-items: flex-start;
+}
+
+/* Środkowa sekcja produktów */
+.products-container {
+    flex-grow: 1; /* Zajmuje całą dostępną przestrzeń między panelami */
+    padding: 0 20px;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Automatyczne kolumny */
+    gap: 30px;
+}
+
+/* Karta produktu wzorowana na Twoim screenie */
+.product-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 20px;
+    position: relative;
+    text-align: center;
+    transition: transform 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--neon-blue);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.product-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    font-size: 14px;
+    margin-top: 10px;
+    color: white;
+}
+
+/* Zielone i pomarańczowe plakietki (Badges) */
+.badge-price {
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    background: #00ff40; /* Jasny zielony */
+    color: black;
+    padding: 5px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(0, 255, 64, 0.3);
+}
+
+.badge-promo {
+    position: absolute;
+    top: -10px;
+    right: 10px;
+    background: #ff7b00; /* Pomarańczowy */
+    color: white;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+.add-btn {
+    margin-top: 15px;
+    /* Gradient zgodny z Twoim obrazkiem */
+    background: linear-gradient(180deg, #6d5dae 0%, #3e2b7a 100%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 12px 20px;
+    /* Mocno zaokrąglone rogi */
+    border-radius: 20px; 
+    cursor: pointer;
+    width: 100%;
+    font-family: 'Bruno Ace', sans-serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    /* Efekt poświaty (glow) */
+    box-shadow: 0 4px 15px rgba(109, 93, 174, 0.4);
+    transition: all 0.3s ease;
+}
+
+.add-btn:hover {
+    /* Jaśniejszy gradient po najechaniu */
+    background: linear-gradient(180deg, #826fc5 0%, #4c3696 100%);
+    box-shadow: 0 0 20px rgba(109, 93, 174, 0.7);
+    transform: translateY(-2px);
+}		
+    </style>
+</head>
+<body>
+
+    <header>
+       <div class="top-navbar">
+				<div class="logo-box">
+					<img src="Logo.png" alt="Logo" width="55" height="55" href="Strona_Startowa.html">
+				</div>
+				<div class="search-container">
+					<input type="text" class="search-bar" placeholder="WYSZUKIWARKA">
+				</div>
+				<div class="nav-icons">
+					<div class="icon-circle" href="Koszyk.html">🛒</div>
+					<div class="icon-circle" href="Profil.html">👤</div>
+				</div>
+			</div>
+        
+        <nav class="sub-menu">
+            <a href="#">POLECANE PRODUKTY</a>
+            <a href="#">OFERTY PROMOCYJNE</a>
+            <a href="#">KATEGORIE PRODUKTÓW</a>
+            <a href="PC_konfigurator.html">KONFIGURATOR PC</a>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <aside class="left-panel">
+            <h2>Filtry</h2>
+            <button class="btn-reset-filters">Resetuj Filtry</button>
+
+            <div class="filter-group">
+                <h3>Cena</h3>
+                <div class="price-inputs">
+                    <input type="text" placeholder="Od"> <span>-</span> <input type="text" placeholder="Do">
+                </div>
+                <div class="sort-text">Sortowanie: <span style="text-decoration: underline;">Cena malejąco ↑↓</span></div>
+            </div>
+
+            <div class="filter-group">
+                <h3>Producent</h3>
+                <div class="checkbox-row"><div class="checkbox-custom"></div> <span>Intel</span></div>
+                <div class="checkbox-row"><div class="checkbox-custom"></div> <span>AMD</span></div>
+            </div>
+
+            <div class="filter-group">
+                <h3>Typ Procesora</h3>
+                <div class="checkbox-row"><div class="checkbox-custom"></div> <span>AMD Ryzen 5</span></div>
+                <div class="checkbox-row"><div class="checkbox-custom"></div> <span>AMD Ryzen 7</span></div>
+                <div class="checkbox-row"><div class="checkbox-custom"></div> <span>Intel Core i5</span></div>
+                <div class="checkbox-row"><div class="checkbox-custom"></div> <span>Intel Core i7</span></div>
+            </div>
+
+            <div class="filter-group">
+                <h3>Zintegrowana Karta:</h3>
+                <div class="checkbox-row"><div class="checkbox-custom"></div> <span>Tak</span></div>
+                <div class="checkbox-row"><div class="checkbox-custom"></div> <span>Nie</span></div>
+            </div>
+        </aside>
+
+		<section class="products-container">
+			<div id="welcome-msg" style="text-align: center; margin-top: 100px; color: var(--text-muted); border: 1px dashed rgba(255,255,255,0.1); padding: 40px; border-radius: 20px;">
+				<h3 style="letter-spacing: 2px;">WYBIERZ KOMPONENT Z LISTY PO PRAWEJ</h3>
+				<p style="font-size: 10px; margin-top: 10px; opacity: 0.6;">ABY ROZPOCZĄĆ KONFIGURACJĘ SWOJEGO PC</p>
+			</div>
+			<div id="selection-preview" style="display: none; text-align: center; margin-top: 50px;">
+			<h2 id="preview-category-title" style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">WYBRANY PRZEDMIOT</h2>
+			
+			<div class="product-card" style="margin: 0 auto; max-width: 300px; cursor: default;">
+				<div id="preview-price-badge" class="badge-price">0 zł</div>
+				<img id="preview-img" src="" alt="Wybrany produkt">
+				<h3 id="preview-name">Nazwa Produktu</h3>
+				
+				<div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;">
+					<button class="add-btn" style="background: linear-gradient(to right, #6d5dae, #9670d8);" onclick="reopenCurrentCategory()">Zmień przedmiot</button>
+					<button class="add-btn" onclick="backToWelcome()">Dodaj kolejny przedmiot</button>
+				</div>
+			</div>
+		</div>
+			<div id="cpu-selection" style="display: none;">
+			<h2 style="margin-bottom: 20px; color: var(--neon-blue);">WYBIERZ PROCESOR</h2>
+			<div class="products-grid" id="cpu-grid"> </div>
+			</div>
+			<div id="gpu-selection" style="display: none;">
+			<h2 style="margin-bottom: 20px; color: var(--neon-blue);">WYBIERZ KARTĘ GRAFICZNĄ</h2>
+			<div class="products-grid" id="gpu-grid"> </div>
+			
+		</div>
+		</section>
+        <section class="right-panel">
+            <div class="build-title">BUILD STATUS</div>
+
+            <div class="section-title">WYMAGANE ELEMENTY</div>
+            <ul class="build-list">
+                <li><button class="build-item-btn" onclick="showProducts('cpu')"><span>CPU</span><span id="cpu-status" class="price-info">Wybierz...</span></button></li>
+                <li><button class="build-item-btn" onclick="showProducts('gpu')"><span>GPU</span><span id="gpu-status" class="price-info">Wybierz...</span></button></li>
+                <li><button class="build-item-btn"><span>Płyta główna</span> <span id="plyta-status" class="price-info">Wybierz...</span></button></li>
+                <li><button class="build-item-btn"><span>Pamięć RAM</span> <span id="ram-status" class="price-info">Wybierz...</span></button></li>
+                <li><button class="build-item-btn"><span>Dysk</span>  <span id="dysk-status" class="price-info">Wybierz...</span></button></li>
+                <li><button class="build-item-btn"><span>Zasilacz </span> <span id="zasilacz-status" class="price-info">Wybierz...</span></button></li>
+                <li><button class="build-item-btn"><span>Obudowa</span>  <span id="obudowa-status" class="price-info">Wybierz...</span></button></li>
+            </ul>
+
+            <div class="section-title">Dodatkowe ELEMENTY</div>
+            <ul class="build-list">
+                <li><button class="build-item-btn"><span>Myszka</span>  <span id="myszka-status" class="price-info">Wybierz...</span></button></li>
+                <li><button class="build-item-btn"><span>Klawiatura</span>  <span id="klawiatura-status" class="price-info">Wybierz...</span></button></li>
+                <li><button class="build-item-btn"><span>Słuchawki</span>  <span id="sluchawki-status" class="price-info">Wybierz...</span></button></li>
+                <li><button class="build-item-btn"><span>Monitor</span>  <span id="monitor-status" class="price-info">Wybierz...</span></button></li>
+            </ul>
+
+           <div class="summary-buttons">
+		<div class="pill-btn">POBÓR ENERGII: 0W</div>
+		<div id="total-items" class="pill-btn">ELEMENTY: 0</div>
+		<div id="total-price" class="pill-btn btn-value">WARTOŚĆ: 0 zł</div>
+		<button class="pill-btn btn-buy">KUP</button>
+		<button class="pill-btn btn-reset-build" onclick="resetConfigurator()">RESETUJ ZESTAW</button>
+	</div>
+        </section>
+    </main>
+
+    <footer>
+        <h2>INFORMACJE</h2>
+        <div class="footer-info-container">
+            <p><strong>E-mail:</strong> techblef@gmail.com</p>
+            <p><strong>Numer kontaktowy:</strong> +48 109247685</p>
+            <p><strong>Lokalizacja:</strong> al. Tadeusza Rejtana 16C, 35-310 Rzeszów</p>
+        </div>
+    </footer>
+
+<script src="config.js"></script>
+	<script>
+    let lastCategory = '';
+    
+    // 1. TEGO BRAKOWAŁO - obiekt do obliczeń sumy
+    let selectedPrices = {
+        cpu: 0, gpu: 0, plyta: 0, ram: 0, dysk: 0, zasilacz: 0, obudowa: 0, 
+        myszka: 0, klawiatura: 0, sluchawki: 0, monitor: 0
+    };
+
+    // 2. Obiekt do pamiętania nazw i zdjęć wybranych przedmiotów
+    let selectedData = {
+        cpu: { price: 0, name: '', img: '' },
+        gpu: { price: 0, name: '', img: '' },
+        ram: { price: 0, name: '', img: '' },
+        plyta: { price: 0, name: '', img: '' },
+        dysk: { price: 0, name: '', img: '' },
+        zasilacz: { price: 0, name: '', img: '' },
+        obudowa: { price: 0, name: '', img: '' }
+    };
+
+    async function showProducts(type) {
+    const typeLower = type.toLowerCase();
+    
+    // 1. Mapowanie: jaki przycisk = jaka nazwa kategorii w Twojej bazie danych
+    const categoryMapping = {
+        'cpu': 'Procesory',
+        'gpu': 'Karty Graficzne', // Upewnij się, że tak samo nazwałeś to w pgAdminie!
+        'plyta': 'Płyty Główne',
+        'ram': 'Pamięć RAM'
+    };
+
+    const dbCategoryName = categoryMapping[typeLower];
+
+    // Ukrywanie elementów interfejsu
+    document.getElementById('welcome-msg').style.display = 'none';
+    document.getElementById('selection-preview').style.display = 'none';
+    
+    // Ukrywamy wszystkie kontenery z listami (cpu-selection, gpu-selection itd.)
+    const allSelections = ['cpu', 'gpu', 'plyta', 'ram', 'dysk', 'zasilacz', 'obudowa'];
+    allSelections.forEach(s => {
+        const div = document.getElementById(s + '-selection');
+        if(div) div.style.display = 'none';
+    });
+
+    // Jeśli przedmiot jest już wybrany - pokaż podgląd
+    if (selectedData[typeLower] && selectedData[typeLower].price > 0) {
+        lastCategory = typeLower;
+        document.getElementById('preview-name').innerText = selectedData[typeLower].name;
+        document.getElementById('preview-price-badge').innerText = selectedData[typeLower].price + " zł";
+        document.getElementById('preview-img').src = selectedData[typeLower].img;
+        document.getElementById('preview-category-title').innerText = "WYBRANY " + type.toUpperCase();
+        document.getElementById('selection-preview').style.display = 'block';
+    } 
+    // POBIERANIE Z BAZY DANYCH
+    else {
+        const selectionDiv = document.getElementById(typeLower + '-selection');
+        const grid = document.getElementById(typeLower + '-grid');
+        
+        if (selectionDiv && grid) {
+            selectionDiv.style.display = 'block';
+            grid.innerHTML = '<div style="color:white; text-align:center; padding:20px;">ŁADOWANIE Z BAZY...</div>';
+
+            try {
+                // Zapytanie do Supabase: "Daj produkty, których kategoria nazywa się tak jak w naszym mappingu"
+                const data = await supabaseCall(`products?select=*,categories!inner(name)&categories.name=eq.${dbCategoryName}`);
+
+                grid.innerHTML = ''; // Czyścimy loader
+
+                if (data.length === 0) {
+                    grid.innerHTML = `<p style="color:var(--text-muted); text-align:center; width:100%;">Brak produktów w kategorii ${dbCategoryName}</p>`;
+                    return;
+                }
+
+                data.forEach(prod => {
+                    grid.innerHTML += `
+                        <div class="product-card">
+                            <div class="badge-price">${prod.base_price} zł</div>
+                            <img src="${prod.image_url || 'placeholder.png'}" alt="${prod.name}">
+                            <h3>${prod.name}</h3>
+                            <button class="add-btn" onclick="selectComponent('${type}', ${prod.base_price}, '${prod.name}', '${prod.image_url}')">
+                                WYBIERZ
+                            </button>
+                        </div>
+                    `;
+                });
+            } catch (err) {
+                grid.innerHTML = '<p style="color:red;">Błąd podczas łączenia z bazą.</p>';
+                console.error(err);
+            }
+        }
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+    function selectComponent(type, price, name, imgSrc) {
+        const typeLower = type.toLowerCase();
+        lastCategory = typeLower;
+
+        // Zapisywanie danych
+        selectedPrices[typeLower] = Number(price);
+        selectedData[typeLower] = {
+            price: Number(price),
+            name: name,
+            img: imgSrc
+        };
+
+        // Obliczenia sumy
+        const totalSum = Object.values(selectedPrices).reduce((a, b) => a + b, 0);
+        const itemsCount = Object.values(selectedPrices).filter(p => p > 0).length;
+
+        // Aktualizacja panelu bocznego
+        const statusElement = document.getElementById(typeLower + '-status');
+        if (statusElement) {
+            statusElement.innerHTML = `${price} zł <span class="check-icon">✔</span>`;
+            statusElement.style.color = "white";
+        }
+
+        // Aktualizacja i pokazanie podglądu
+        document.getElementById('preview-name').innerText = name;
+        document.getElementById('preview-price-badge').innerText = price + " zł";
+        document.getElementById('preview-img').src = imgSrc;
+        document.getElementById('preview-category-title').innerText = "WYBRANY " + type;
+
+        const selectionDiv = document.getElementById(typeLower + '-selection');
+        if(selectionDiv) selectionDiv.style.display = 'none';
+        
+        document.getElementById('selection-preview').style.display = 'block';
+
+        // Pigułki na dole
+        document.getElementById('total-items').innerText = `ELEMENTY: ${itemsCount}`;
+        document.getElementById('total-price').innerText = `WARTOŚĆ: ${totalSum} zł`;
+    }
+
+    function reopenCurrentCategory() {
+        document.getElementById('selection-preview').style.display = 'none';
+        const selectionId = lastCategory + '-selection';
+        const div = document.getElementById(selectionId);
+        if(div) div.style.display = 'block';
+    }
+
+    function backToWelcome() {
+        document.getElementById('selection-preview').style.display = 'none';
+        const welcome = document.getElementById('welcome-msg');
+        welcome.style.display = 'block';
+        welcome.querySelector('h3').innerText = "CO DODAJEMY NASTĘPNIE?";
+        welcome.querySelector('p').innerText = "WYBIERZ KOLEJNY ELEMENT Z LISTY PO PRAWEJ";
+    }
+
+    function resetConfigurator() {
+        if(confirm("Czy na pewno chcesz zresetować cały zestaw?")) {
+            location.reload();
+        }
+    }
+</script>
+</body>
+</html>
